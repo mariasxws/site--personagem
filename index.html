@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cartão de Personagem - Vanellope von Schweetz</title>
+  <style>
+    /* Cartão de personagem - Vanellope
+       Regras: responsivo, hover (cartão + imagem + botões), border-radius
+    */
+    :root{
+      /* Paleta específica da Vanellope */
+      --cor-primaria: #2dd4bf;   /* verde-água (moletom) */
+      --cor-secundaria: #7b3f00; /* marrom chocolate (saia/confeitos) */
+      --cor-detalhe: #f472b6;    /* rosa chiclete (elástico/detalhes) */
+      --cor-fundo: #0b1020;      /* fundo escuro */
+      --cor-texto: #f8fafc;      /* texto claro */
+      --cor-texto-suave: #cbd5e1; /* texto secundário */
+      --raio: 20px;              /* border-radius global */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; padding:28px; min-height:100vh;
+      display:grid; place-items:center;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 90% -10%, color-mix(in oklab, var(--cor-secundaria), transparent 72%), transparent),
+        radial-gradient(700px 360px at -10% 110%, color-mix(in oklab, var(--cor-primaria), transparent 72%), transparent),
+        linear-gradient(160deg, #04060c, var(--cor-fundo));
+      color:var(--cor-texto);
+    }
+
+    /* Container do cartão */
+    .cartao{
+      width:min(960px, 96vw);
+      display:grid; grid-template-columns: 380px 1fr; gap:0;
+      background: linear-gradient(180deg, color-mix(in oklab, var(--cor-fundo), #000 6%), color-mix(in oklab, var(--cor-fundo), #111 0%));
+      border-radius: var(--raio);
+      overflow:hidden;
+      border: 1px solid color-mix(in oklab, var(--cor-detalhe), #000 75%);
+      box-shadow: 0 18px 48px color-mix(in oklab, var(--cor-secundaria), transparent 78%);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    /* Hover no cartão (elevação) */
+    .cartao:hover{ transform: translateY(-6px); box-shadow: 0 34px 86px color-mix(in oklab, var(--cor-secundaria), transparent 68%); }
+
+    /* Mobile: empilha as colunas */
+    @media (max-width:860px){ .cartao{ grid-template-columns: 1fr; } }
+
+    /* Painel da imagem */
+    .midia{ position:relative; min-height:420px; display:grid; place-items:center; background: linear-gradient(120deg, color-mix(in oklab, var(--cor-primaria), transparent 86%), transparent); }
+    .midia img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .28s ease, filter .18s ease; }
+    .midia:hover img{ transform: scale(1.04); filter: saturate(1.08) contrast(1.03); }
+
+    /* etiqueta/pulseira inferior na imagem */
+    .fita{ position:absolute; right:16px; bottom:16px; background: linear-gradient(90deg, var(--cor-detalhe), color-mix(in oklab, var(--cor-detalhe), white 20%)); color:#111; font-weight:800; padding:8px 14px; border-radius:999px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+
+    /* Conteúdo do lado direito */
+    .conteudo{ padding:28px; }
+    .header{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .nome{ margin:0; font-size:clamp(26px, 4.6vw, 40px); line-height:1.08; }
+    .badge{ padding:6px 10px; font-weight:700; border-radius:999px; font-size:12px; color:var(--cor-detalhe); background: color-mix(in oklab, var(--cor-detalhe), transparent 92%); border: 1px solid color-mix(in oklab, var(--cor-detalhe), #000 55%); }
+
+    .descricao{ margin:14px 0 18px; color:var(--cor-texto-suave); font-size:15.5px; line-height:1.6; }
+
+    /* atributos/pills */
+    .metas{ display:flex; gap:8px; flex-wrap:wrap; }
+    .pill{ padding:8px 12px; border-radius:12px; font-weight:700; font-size:13px; background: linear-gradient(180deg, color-mix(in oklab, var(--cor-primaria), white 92%), var(--cor-primaria)); color:#042; border:1px solid color-mix(in oklab, var(--cor-primaria), #000 40%); }
+
+    .paleta{ display:flex; gap:10px; align-items:center; margin-top:18px; }
+    .cor{ width:34px; height:34px; border-radius:8px; border:1px solid rgba(255,255,255,.12); box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+    .legenda{ font-size:13px; color:var(--cor-texto-suave); margin-left:6px; }
+
+    .cta{ margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn{ cursor:pointer; border:none; border-radius:12px; padding:10px 14px; font-weight:800; letter-spacing:.02em; font-size:14px; transition: transform .12s ease, filter .12s ease; }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primaria{ background: linear-gradient(180deg, color-mix(in oklab, var(--cor-detalhe), white 6%), var(--cor-detalhe)); color:#111; border:1px solid color-mix(in oklab, var(--cor-detalhe), #000 40%); box-shadow: 0 10px 26px color-mix(in oklab, var(--cor-detalhe), transparent 76%); }
+    .btn-secundaria{ background: linear-gradient(180deg, color-mix(in oklab, var(--cor-secundaria), white 6%), var(--cor-secundaria)); color:white; border:1px solid color-mix(in oklab, var(--cor-secundaria), #000 40%); box-shadow: 0 10px 26px color-mix(in oklab, var(--cor-secundaria), transparent 76%); }
+    .btn:hover{ filter:brightness(1.08); }
+
+    /* Preferências de movimento reduzido */
+    @media (prefers-reduced-motion: reduce){ .cartao, .midia img, .btn{ transition:none !important; transform:none !important; } }
+
+    /* Pequeno ajuste para impressão */
+    @media print{ body{background:white; color:black;} .cartao{ box-shadow:none; border:1px solid #ccc; } }
+  </style>
+</head>
+<body>
+
+  <article class="cartao" role="article" aria-label="Cartão de personagem Vanellope von Schweetz">
+
+    <!-- Painel visual -->
+    <figure class="midia">
+      <!-- Imagem pública de exemplo; troque pelo arquivo desejado em produção -->
+      <img src="71ea0492c091767bd18c00f9765faae3.jpg" alt="Vanellope von Schweetz" />
+      <figcaption class="fita">Sugar Rush</figcaption>
+    </figure>
+
+    <!-- Conteúdo textual -->
+    <section class="conteudo">
+      <header class="header">
+        <h1 class="nome">🎀vanellope von schweetz</h1>
+        <div class="badge" role="status" aria-label="Universo">Sugar Rush</div>
+      </header>
+
+      <p class="descricao">Vanellope é uma corredora espirituosa e decidida do jogo Sugar Rush. Marcada como um "bug" pelos outros, ela prova seu valor ao descobrir sua verdadeira identidade como princesa e a melhor piloto do jogo. Tem humor afiado, lealdade inabalável e um jeito doce mas destemido.</p>
+
+      <div class="metas" aria-label="Atributos">
+        <div class="pill">Velocidade</div>
+        <div class="pill">Coragem</div>
+        <div class="pill">Astúcia</div>
+        <div class="pill">Lealdade</div>
+      </div>
+
+      <div class="paleta" aria-hidden="false" aria-label="Paleta de cores">
+        <div class="cor" style="background:var(--cor-primaria)" title="Verde-água"></div>
+        <div class="cor" style="background:var(--cor-secundaria)" title="Marrom chocolate"></div>
+        <div class="cor" style="background:var(--cor-detalhe)" title="Rosa chiclete"></div>
+        <div class="legenda">Paleta inspirada no visual da personagem</div>
+      </div>
+
+      <div class="cta">
+        <button class="btn btn-primaria" onclick="alert('Abrir perfil completo de Vanellope')">Mais detalhes</button>
+        <button class="btn btn-secundaria" onclick="alert('Ver cronologia e curiosidades')">Cronologia</button>
+      </div>
+    </section>
+
+  </article>
+
+</body>
+</html>
